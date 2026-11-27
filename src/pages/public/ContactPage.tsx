@@ -123,7 +123,7 @@ export const ContactPage: React.FC = () => {
               <div className="p-5 sm:p-6 space-y-4 text-sm">
                 {/* Hotline nổi bật */}
                 <div className="p-4 rounded-2xl bg-bg-ivory border-2 border-brand-gold/40 space-y-3">
-                  <div className="flex items-start gap-3">
+                  <div className="flex items-center gap-3">
                     <div className="w-9 h-9 rounded-xl bg-brand-gold/15 text-brand-gold-dark flex items-center justify-center shrink-0">
                       <Phone className="w-4 h-4" />
                     </div>
@@ -131,18 +131,15 @@ export const ContactPage: React.FC = () => {
                       <span className="text-xs font-bold text-text-secondary block">
                         Hotline lễ tân 24/7
                       </span>
-                      <a
-                        href={`tel:${settings.phone_primary.replace(/\s+/g, '')}`}
-                        className="text-xl font-extrabold text-text-primary hover:text-brand-gold-dark transition-colors"
-                      >
-                        {settings.phone_primary}
-                      </a>
+                      <span className="text-xs text-text-muted">
+                        Bấm trực tiếp để gọi hoặc nhắn SMS
+                      </span>
                     </div>
                   </div>
 
                   <PhoneActions
                     phone={settings.phone_primary}
-                    showNumber={false}
+                    size="md"
                     smsBody="Xin chào Nhà Nghỉ Tha Phương, tôi muốn liên hệ hỏi đặt phòng."
                   />
                 </div>
