@@ -392,13 +392,13 @@ export const BookingPage: React.FC = () => {
                     <span className="block text-xs font-extrabold text-text-primary mb-2">
                       Số đêm lưu trú dự kiến:
                     </span>
-                    <div className="grid grid-cols-4 gap-2">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                       {[1, 2, 3, 4].map((n) => (
                         <button
                           key={n}
                           type="button"
                           onClick={() => setNightsCount(n)}
-                          className={`h-10 rounded-xl text-xs sm:text-sm font-extrabold border transition-all ${
+                          className={`h-11 rounded-xl text-sm font-semibold border transition-all ${
                             nightsCount === n
                               ? 'bg-brand-gold text-white border-brand-gold shadow-xs'
                               : 'bg-bg-ivory-white text-text-primary border-border-default hover:border-brand-gold'
@@ -411,7 +411,7 @@ export const BookingPage: React.FC = () => {
                   </div>
 
                   {/* Khung tóm tắt thời gian nhận/trả cụ thể */}
-                  <div className="p-3 rounded-xl bg-brand-champagne/45 border border-brand-gold/40 text-xs sm:text-sm font-bold text-text-primary flex flex-wrap items-center justify-between gap-2">
+                  <div className="p-3.5 rounded-xl bg-brand-champagne/45 border border-brand-gold/40 text-xs sm:text-sm font-medium text-text-primary flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
                     <span>
                       Nhận phòng: <strong className="text-state-success">{formattedArrivalDetail}</strong>
                     </span>
@@ -426,7 +426,7 @@ export const BookingPage: React.FC = () => {
                   <input
                     type="text"
                     placeholder="Ghi chú thêm nếu có (Ví dụ: Nhận phòng trễ, cần phòng tầng trệt)..."
-                    className="w-full h-11 px-4 rounded-xl bg-bg-ivory border border-border-default text-sm font-semibold text-text-primary placeholder:text-text-muted focus:outline-none focus:border-brand-gold"
+                    className="w-full h-12 px-4 rounded-xl bg-bg-ivory border border-border-default text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-brand-gold"
                     {...register('customer_notes')}
                   />
                 </div>
@@ -439,7 +439,7 @@ export const BookingPage: React.FC = () => {
                     size="lg"
                     fullWidth
                     isLoading={isSubmitting}
-                    className="h-13 rounded-2xl text-base font-extrabold shadow-luxury"
+                    className="h-12 sm:h-[52px] rounded-2xl text-base shadow-luxury"
                   >
                     Kiểm Tra &amp; Xác Nhận Đặt Phòng
                   </Button>

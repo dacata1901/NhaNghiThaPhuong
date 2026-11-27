@@ -73,7 +73,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
       onClick={handleDismiss}
     >
       <div
-        className="relative bg-bg-ivory-white border border-border-default/80 rounded-3xl shadow-2xl w-full max-w-[460px] overflow-hidden"
+        className="relative bg-bg-ivory-white border border-border-default/80 rounded-3xl shadow-2xl w-full max-w-[460px] max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top subtle accent bar */}
@@ -84,12 +84,12 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
           type="button"
           onClick={handleDismiss}
           aria-label="Đóng hộp thoại"
-          className="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-text-muted hover:text-text-primary hover:bg-bg-cream/80 transition-colors"
+          className="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center text-text-muted hover:text-text-primary hover:bg-bg-cream/80 transition-colors"
         >
           <X className="w-4 h-4" />
         </button>
 
-        <div className="px-6 pt-7 pb-6">
+        <div className="px-4 sm:px-6 pt-6 sm:pt-7 pb-5 sm:pb-6">
           {/* Centered Header */}
           <div className="text-center">
             {iconMap[variant]}
