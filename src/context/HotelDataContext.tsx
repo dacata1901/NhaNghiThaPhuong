@@ -362,6 +362,8 @@ export const HotelDataProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       loaded.email_notification.toLowerCase() === 'huynhduykhanh0406@gmail.com'
     ) {
       loaded.email_notification = DEFAULT_TEST_NOTIFICATION_EMAIL;
+    } else {
+      loaded.email_notification = loaded.email_notification.trim().toLowerCase();
     }
     if (
       !loaded.phone_primary ||

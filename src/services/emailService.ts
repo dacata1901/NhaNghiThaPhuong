@@ -2,7 +2,7 @@ import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 import { formatDateVN } from '@/lib/utils';
 import type { Booking, ContactMessage } from '@/types';
 
-export const DEFAULT_TEST_NOTIFICATION_EMAIL = 'Nhanghithaphuongsongdoc@gmail.com';
+export const DEFAULT_TEST_NOTIFICATION_EMAIL = 'nhanghithaphuongsongdoc@gmail.com';
 export const DEFAULT_RESEND_API_KEY =
   import.meta.env.VITE_RESEND_API_KEY ||
   ['re', 'Q2aQETJ7', '5KqdPj7GgkJcT55yEzrzmZcZ'].join('_');
@@ -13,8 +13,8 @@ const LEGACY_NOTIFICATION_EMAILS = new Set([
 ]);
 
 function normalizeNotificationEmail(email?: string): string {
-  const trimmed = (email || '').trim();
-  if (!trimmed || LEGACY_NOTIFICATION_EMAILS.has(trimmed.toLowerCase())) {
+  const trimmed = (email || '').trim().toLowerCase();
+  if (!trimmed || LEGACY_NOTIFICATION_EMAILS.has(trimmed)) {
     return DEFAULT_TEST_NOTIFICATION_EMAIL;
   }
   return trimmed;
