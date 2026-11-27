@@ -69,8 +69,11 @@ export const HomePage: React.FC = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-bg-wood-deep/85 via-bg-wood-deep/65 to-bg-wood-deep/95" />
 
         <div className="container-luxury relative z-10 py-12 flex flex-col items-center text-center">
-          <span className="text-sm sm:text-base font-extrabold text-brand-gold-light mb-5 px-5 py-2 border border-brand-gold/50 rounded-full bg-bg-wood-deep/70 shadow-sm">
-            {settings.sub_tagline || 'Nhà Nghỉ Tha Phương • Sạch sẽ • Riêng tư • Phục vụ 24/7'}
+          <span className="font-signature text-4xl sm:text-5xl lg:text-6xl text-brand-gold-light mb-2">
+            {settings.hotel_name || 'Nhà Nghỉ Tha Phương'}
+          </span>
+          <span className="text-xs sm:text-sm font-medium text-brand-gold-light/90 mb-5 px-4 py-1.5 border border-brand-gold/40 rounded-full bg-bg-wood-deep/60">
+            {settings.sub_tagline || 'Sạch sẽ • Riêng tư • Phục vụ 24/7'}
           </span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl text-white max-w-5xl font-extrabold leading-tight tracking-tight">
             {settings.tagline || 'Không Gian Nghỉ Ngơi Sạch Sẽ, Riêng Tư & Tiện Nghi'}
@@ -138,10 +141,9 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            <div className="lg:col-span-6 space-y-5">
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-gold/15 border border-brand-gold/30 text-xs font-extrabold uppercase tracking-wider text-brand-gold-dark">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Ưu đãi đặc biệt</span>
+            <div className="lg:col-span-6 space-y-4">
+              <span className="font-signature text-3xl sm:text-4xl text-brand-gold-dark block">
+                Ưu đãi đặc biệt
               </span>
 
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-text-primary leading-tight">
@@ -235,8 +237,8 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-6 space-y-5">
-            <span className="text-sm font-extrabold uppercase tracking-wider text-brand-gold-dark">
+          <div className="lg:col-span-6 space-y-4">
+            <span className="font-signature text-3xl sm:text-4xl text-brand-gold-dark block">
               Về Nhà Nghỉ Tha Phương
             </span>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-text-primary leading-tight">

@@ -105,6 +105,15 @@
   }
 }
 
+/* Handwritten thin signature accent font (similar to 1FTV VIP Hertine) for boutique highlights */
+.font-signature {
+  font-family: 'Corinthia', cursive !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  line-height: 1.15 !important;
+}
+
 /* Custom subtle scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

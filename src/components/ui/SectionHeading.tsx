@@ -29,10 +29,8 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
       {eyebrow && (
         <span
           className={cn(
-            'text-sm sm:text-base font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full border',
-            light
-              ? 'text-brand-gold-light border-brand-gold/40 bg-white/5'
-              : 'text-brand-gold-dark border-brand-gold/40 bg-brand-champagne/40'
+            'font-signature text-3xl sm:text-4xl lg:text-[42px] leading-none',
+            light ? 'text-brand-gold-light' : 'text-brand-gold-dark'
           )}
         >
           {eyebrow}
