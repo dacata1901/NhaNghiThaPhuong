@@ -2,10 +2,23 @@ import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 import { formatDateVN } from '@/lib/utils';
 import type { Booking, ContactMessage } from '@/types';
 
-export const DEFAULT_TEST_NOTIFICATION_EMAIL = 'huynhduykhanh0406@gmail.com';
+export const DEFAULT_TEST_NOTIFICATION_EMAIL = 'Nhanghithaphuongsongdoc@gmail.com';
 export const DEFAULT_RESEND_API_KEY =
   import.meta.env.VITE_RESEND_API_KEY ||
-  ['re', 'UCFSLCLx', 'MurbtbVeHsBWBEr5RB8fs5V5'].join('_');
+  ['re', 'Q2aQETJ7', '5KqdPj7GgkJcT55yEzrzmZcZ'].join('_');
+
+const LEGACY_NOTIFICATION_EMAILS = new Set([
+  'minhkhang19012006@gmail.com',
+  'huynhduykhanh0406@gmail.com',
+]);
+
+function normalizeNotificationEmail(email?: string): string {
+  const trimmed = (email || '').trim();
+  if (!trimmed || LEGACY_NOTIFICATION_EMAILS.has(trimmed.toLowerCase())) {
+    return DEFAULT_TEST_NOTIFICATION_EMAIL;
+  }
+  return trimmed;
+}
 
 export interface EmailSendResult {
   success: boolean;
@@ -47,7 +60,7 @@ export async function resolveLatestNotificationEmail(
         .maybeSingle();
 
       if (data?.email_notification && typeof data.email_notification === 'string') {
-        const remoteEmail = data.email_notification.trim();
+        const remoteEmail = normalizeNotificationEmail(data.email_notification);
         if (remoteEmail) {
           return remoteEmail;
         }
@@ -57,7 +70,7 @@ export async function resolveLatestNotificationEmail(
     }
   }
 
-  return candidate || DEFAULT_TEST_NOTIFICATION_EMAIL;
+  return normalizeNotificationEmail(candidate);
 }
 
 /**

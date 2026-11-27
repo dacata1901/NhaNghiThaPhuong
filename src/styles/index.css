@@ -41,8 +41,14 @@
     color: #221C18;
     background-color: #F8F5EF;
     overflow-x: hidden;
-    letter-spacing: -0.01em;
-    line-height: 1.55;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.65;
+  }
+
+  strong,
+  b {
+    font-weight: 600;
   }
 
   h1,
@@ -53,46 +59,46 @@
   .font-sans,
   .font-display {
     font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-    letter-spacing: -0.025em !important;
+    letter-spacing: -0.015em !important;
   }
 }
 
-/* Override any old wide letter-spacing so Vietnamese diacritics look tight, bold, and modern across all pages */
+/* Keep Vietnamese diacritics clean and airy across uppercase labels */
 .tracking-widest,
 .tracking-wider,
 [class*='tracking-['] {
-  letter-spacing: -0.01em !important;
+  letter-spacing: 0.02em !important;
 }
 
 @layer components {
-  /* Modern Bold Vietnamese Sans-Serif Typography matching User Reference ("Mãn nhãn vượt xa giới hạn") */
+  /* Refined, lighter Vietnamese Sans-Serif Typography */
   .text-display-hero {
     font-family: 'Be Vietnam Pro', sans-serif !important;
-    @apply font-extrabold text-3xl sm:text-5xl lg:text-[54px] xl:text-[60px] leading-[1.15] tracking-[-0.03em];
+    @apply font-semibold text-3xl sm:text-5xl lg:text-[52px] xl:text-[56px] leading-[1.2] tracking-[-0.02em];
   }
   .text-heading-h1 {
     font-family: 'Be Vietnam Pro', sans-serif !important;
-    @apply font-extrabold text-2xl sm:text-4xl lg:text-[42px] leading-[1.18] tracking-[-0.025em];
+    @apply font-semibold text-2xl sm:text-4xl lg:text-[40px] leading-[1.22] tracking-[-0.02em];
   }
   .text-heading-h2 {
     font-family: 'Be Vietnam Pro', sans-serif !important;
-    @apply font-extrabold text-2xl sm:text-3xl lg:text-[34px] leading-[1.22] tracking-[-0.025em];
+    @apply font-semibold text-2xl sm:text-3xl lg:text-[32px] leading-[1.26] tracking-[-0.015em];
   }
   .text-heading-h3 {
     font-family: 'Be Vietnam Pro', sans-serif !important;
-    @apply font-bold text-xl sm:text-2xl lg:text-[24px] leading-[1.28] tracking-[-0.02em];
+    @apply font-medium text-xl sm:text-2xl lg:text-[23px] leading-[1.32] tracking-[-0.01em];
   }
   .text-heading-h4 {
     font-family: 'Be Vietnam Pro', sans-serif !important;
-    @apply text-lg sm:text-[19px] leading-[1.35] font-bold tracking-[-0.015em];
+    @apply text-lg sm:text-[18px] leading-[1.4] font-medium tracking-[-0.01em];
   }
   .text-price {
     font-family: 'Be Vietnam Pro', sans-serif !important;
-    @apply text-2xl sm:text-[26px] leading-none font-extrabold tracking-[-0.02em];
+    @apply text-2xl sm:text-[25px] leading-none font-semibold tracking-[-0.015em];
   }
   .text-eyebrow {
     font-family: 'Be Vietnam Pro', sans-serif !important;
-    @apply text-xs sm:text-sm font-semibold text-brand-gold-dark tracking-[-0.01em];
+    @apply text-xs sm:text-sm font-medium text-brand-gold-dark tracking-[0.02em];
   }
   .container-luxury {
     @apply max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8;

@@ -356,7 +356,11 @@ export const HotelDataProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   );
   const [settings, setSettings] = useState<HotelSettings>(() => {
     const loaded = loadFromStorage(STORAGE_KEYS.SETTINGS, INITIAL_HOTEL_SETTINGS);
-    if (!loaded.email_notification || loaded.email_notification === 'minhkhang19012006@gmail.com') {
+    if (
+      !loaded.email_notification ||
+      loaded.email_notification.toLowerCase() === 'minhkhang19012006@gmail.com' ||
+      loaded.email_notification.toLowerCase() === 'huynhduykhanh0406@gmail.com'
+    ) {
       loaded.email_notification = DEFAULT_TEST_NOTIFICATION_EMAIL;
     }
     if (
@@ -471,12 +475,16 @@ export const HotelDataProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           setRooms(normalizeRoomsList(remote.rooms));
         }
         if (remote.settings) {
+          const remoteEmail = remote.settings.email_notification?.trim() || '';
+          const isLegacyEmail =
+            !remoteEmail ||
+            remoteEmail.toLowerCase() === 'minhkhang19012006@gmail.com' ||
+            remoteEmail.toLowerCase() === 'huynhduykhanh0406@gmail.com';
           setSettings((prev) => ({
             ...remote.settings!,
-            email_notification:
-              remote.settings!.email_notification?.trim() ||
-              prev.email_notification ||
-              DEFAULT_TEST_NOTIFICATION_EMAIL,
+            email_notification: isLegacyEmail
+              ? DEFAULT_TEST_NOTIFICATION_EMAIL
+              : remoteEmail || prev.email_notification || DEFAULT_TEST_NOTIFICATION_EMAIL,
           }));
         }
         if (remote.pageSeoList && remote.pageSeoList.length > 0) {

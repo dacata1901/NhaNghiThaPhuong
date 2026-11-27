@@ -4,7 +4,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const defaultKey = ['re', 'UCFSLCLx', 'MurbtbVeHsBWBEr5RB8fs5V5'].join('_');
+    const defaultKey = ['re', 'Q2aQETJ7', '5KqdPj7GgkJcT55yEzrzmZcZ'].join('_');
     const authHeader =
       req.headers['authorization'] ||
       `Bearer ${process.env.VITE_RESEND_API_KEY || defaultKey}`;

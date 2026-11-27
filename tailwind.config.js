@@ -42,6 +42,17 @@ export default {
         serif: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'sans-serif'],
         sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'sans-serif'],
       },
+      fontWeight: {
+        thin: '200',
+        extralight: '300',
+        light: '300',
+        normal: '400',
+        medium: '400',
+        semibold: '500',
+        bold: '500',
+        extrabold: '600',
+        black: '700',
+      },
       borderRadius: {
         classic: '14px',
         card: '18px',

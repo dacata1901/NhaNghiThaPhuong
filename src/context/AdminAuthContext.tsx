@@ -109,6 +109,7 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
     // 2. Chế độ Local Fallback (Chỉ dùng khi chưa cấu hình VITE_SUPABASE_URL)
     const allowedLocalEmails = [
+      'nhanghithaphuongsongdoc@gmail.com',
       'minhkhang19012006@gmail.com',
       'admin@nhanghithaphuong.vn',
       'huynhduykhanh0406@gmail.com',

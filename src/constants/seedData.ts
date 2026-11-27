@@ -278,7 +278,7 @@ export const INITIAL_HOTEL_SETTINGS: HotelSettings = {
   sub_tagline: 'NHÀ NGHỈ THA PHƯƠNG · SẠCH SẼ · RIÊNG TƯ · GIÁ TỐT',
   logo_text: 'THA PHƯƠNG',
   phone_primary: '0815325532',
-  email_notification: 'huynhduykhanh0406@gmail.com',
+  email_notification: 'Nhanghithaphuongsongdoc@gmail.com',
   address_text: 'Đang cập nhật địa chỉ chi tiết (Vui lòng liên hệ 0815325532 để được chỉ đường nhanh nhất)',
   google_maps_embed_url: '',
   check_in_time: '14:00',
@@ -503,7 +503,7 @@ export const INITIAL_PAGE_SEO: PageSeoConfig[] = [
     page_name: 'Liên hệ',
     seo_title: 'Liên Hệ & Chỉ Đường | Nhà Nghỉ Tha Phương (0815325532)',
     meta_description:
-      'Liên hệ lễ tân Nhà Nghỉ Tha Phương qua hotline 0815325532 hoặc email huynhduykhanh0406@gmail.com để được tư vấn và hỗ trợ đặt phòng 24/7.',
+      'Liên hệ lễ tân Nhà Nghỉ Tha Phương qua hotline 0815325532 hoặc email Nhanghithaphuongsongdoc@gmail.com để được tư vấn và hỗ trợ đặt phòng 24/7.',
     canonical_path: '/contact',
     og_image_url: '/images/rooms/phong-1-giuong/giuong-chinh-1.jpg',
   },
