@@ -1005,23 +1005,45 @@ export const HotelDataProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           is_published: roomRow.is_published,
           is_featured: roomRow.is_featured,
         })
-        .then(() => {
-          if (media && media.length > 0 && supabase) {
-            supabase
-              .from('room_media')
-              .upsert(
-                media.map((m, idx) => ({
-                  id: m.id,
-                  room_id: room.id,
-                  media_type: m.media_type,
-                  url: m.url,
-                  alt_text: m.alt_text || room.name,
-                  is_primary: idx === 0,
-                  sort_order: idx + 1,
-                }))
-              )
-              .then(() => {});
+        .then(({ error: roomErr }) => {
+          if (roomErr) {
+            console.error('Lỗi lưu thông tin phòng lên Supabase:', roomErr);
+            return;
           }
+          if (!supabase) return;
+          const keepIds = (media || []).map((m) => m.id).filter(Boolean);
+          const syncMedia = async () => {
+            if (!supabase) return;
+            if (keepIds.length > 0) {
+              const { error: delErr } = await supabase
+                .from('room_media')
+                .delete()
+                .eq('room_id', room.id)
+                .not('id', 'in', `(${keepIds.map((id) => `"${id}"`).join(',')})`);
+              if (delErr) {
+                console.error('Lỗi xóa ảnh phòng cũ trên Supabase:', delErr);
+              }
+              const { error: mediaErr } = await supabase
+                .from('room_media')
+                .upsert(
+                  media.map((m, idx) => ({
+                    id: m.id,
+                    room_id: room.id,
+                    media_type: m.media_type,
+                    url: m.url,
+                    alt_text: m.alt_text || room.name,
+                    is_primary: idx === 0,
+                    sort_order: idx + 1,
+                  }))
+                );
+              if (mediaErr) {
+                console.error('Lỗi lưu ảnh phòng lên Supabase:', mediaErr);
+              }
+            } else {
+              await supabase.from('room_media').delete().eq('room_id', room.id);
+            }
+          };
+          syncMedia().catch((err) => console.error('Lỗi đồng bộ ảnh phòng:', err));
         });
     }
   }, []);
