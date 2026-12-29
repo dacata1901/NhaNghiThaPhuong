@@ -1149,7 +1149,7 @@ export const HotelDataProvider: React.FC<{ children: React.ReactNode }> = ({ chi
             import.meta.env.VITE_ADMIN_DEFAULT_PASSWORD || 'ThaPhuong@2026';
           await supabase.auth
             .signInWithPassword({
-              email: 'minhkhang19012006@gmail.com',
+              email: 'nhanghithaphuongsongdoc@gmail.com',
               password: defaultPass,
             })
             .catch(() => {});

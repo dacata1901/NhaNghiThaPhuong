@@ -34,7 +34,11 @@ SECURITY DEFINER
 AS $$
   SELECT COALESCE(
     auth.role() = 'authenticated' AND (
-      LOWER(auth.jwt() ->> 'email') = 'huynhduykhanh0406@gmail.com'
+      LOWER(auth.jwt() ->> 'email') IN (
+        'nhanghithaphuongsongdoc@gmail.com',
+        'minhkhang19012006@gmail.com',
+        'huynhduykhanh0406@gmail.com'
+      )
       OR (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'
     ),
     FALSE
