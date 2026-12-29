@@ -299,6 +299,15 @@ function normalizeRoomsList(rawRooms: Room[]): Room[] {
           .filter((a): a is NonNullable<typeof a> => a !== null)
       : [];
 
+    const sortedMedia = Array.isArray(r.media)
+      ? [...r.media].sort((a, b) => {
+          if (Boolean(a.is_primary) !== Boolean(b.is_primary)) {
+            return a.is_primary ? -1 : 1;
+          }
+          return (a.sort_order ?? 999) - (b.sort_order ?? 999);
+        })
+      : [];
+
     return {
       ...r,
       name: cleanName,
@@ -312,6 +321,7 @@ function normalizeRoomsList(rawRooms: Room[]): Room[] {
           : r.room_type_label,
       full_description: cleanFullDesc,
       amenities: normalizedAmenities,
+      media: sortedMedia,
     };
   });
 
@@ -1008,6 +1018,9 @@ export const HotelDataProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         .then(({ error: roomErr }) => {
           if (roomErr) {
             console.error('Lỗi lưu thông tin phòng lên Supabase:', roomErr);
+            window.alert(
+              `Không lưu được thay đổi phòng lên máy chủ Supabase (${roomErr.message}). Hãy kiểm tra bạn đã chạy SQL cấp quyền Admin (is_admin) chưa.`
+            );
             return;
           }
           if (!supabase) return;
@@ -1176,7 +1189,7 @@ export const HotelDataProvider: React.FC<{ children: React.ReactNode }> = ({ chi
             })
             .catch(() => {});
         }
-        await supabase.from('site_settings').upsert({
+        const { error: settingsErr } = await supabase.from('site_settings').upsert({
           id: 1,
           hotel_name: cleanedSettings.hotel_name,
           tagline: cleanedSettings.tagline,
@@ -1196,6 +1209,12 @@ export const HotelDataProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           about_highlights: cleanedSettings.about_highlights,
           sound_alerts_enabled: cleanedSettings.sound_alerts_enabled,
         });
+        if (settingsErr) {
+          console.error('Lỗi lưu cài đặt lên Supabase:', settingsErr);
+          window.alert(
+            `Không lưu được nội dung lên máy chủ Supabase (${settingsErr.message}). Hãy kiểm tra bạn đã chạy SQL cấp quyền Admin (is_admin) chưa.`
+          );
+        }
       };
       syncToSupabase().catch(() => {});
     }

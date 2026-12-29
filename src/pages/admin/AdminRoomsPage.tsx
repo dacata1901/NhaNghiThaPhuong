@@ -157,37 +157,40 @@ export const AdminRoomsPage: React.FC = () => {
       if (isSupabaseConfigured) {
         const upRes = await uploadRoomMediaToSupabase(file, editingRoom.room_code);
         if (upRes.success && upRes.url) {
-          const newMediaItem: RoomMedia = {
-            id: `med-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-            room_id: editingRoom.id,
-            media_type: 'image',
-            url: upRes.url,
-            alt_text: `${editingRoom.name}`,
-            is_primary: editingRoom.media.length === 0,
-            sort_order: editingRoom.media.length + 1,
-          };
-          setEditingRoom((prev) =>
-            prev ? { ...prev, media: [...prev.media, newMediaItem] } : prev
-          );
+          setEditingRoom((prev) => {
+            if (!prev) return prev;
+            const newMediaItem: RoomMedia = {
+              id: `med-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+              room_id: prev.id,
+              media_type: 'image',
+              url: upRes.url!,
+              alt_text: `${prev.name}`,
+              is_primary: prev.media.length === 0,
+              sort_order: prev.media.length + 1,
+            };
+            return { ...prev, media: [...prev.media, newMediaItem] };
+          });
           return;
         }
+        console.warn('Upload ảnh lên Supabase Storage thất bại, dùng ảnh tạm:', upRes.error);
       }
 
       const reader = new FileReader();
       reader.onload = () => {
         if (typeof reader.result === 'string') {
-          const newMediaItem: RoomMedia = {
-            id: `med-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-            room_id: editingRoom.id,
-            media_type: 'image',
-            url: reader.result,
-            alt_text: `${editingRoom.name}`,
-            is_primary: editingRoom.media.length === 0,
-            sort_order: editingRoom.media.length + 1,
-          };
-          setEditingRoom((prev) =>
-            prev ? { ...prev, media: [...prev.media, newMediaItem] } : prev
-          );
+          setEditingRoom((prev) => {
+            if (!prev) return prev;
+            const newMediaItem: RoomMedia = {
+              id: `med-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+              room_id: prev.id,
+              media_type: 'image',
+              url: reader.result as string,
+              alt_text: `${prev.name}`,
+              is_primary: prev.media.length === 0,
+              sort_order: prev.media.length + 1,
+            };
+            return { ...prev, media: [...prev.media, newMediaItem] };
+          });
         }
       };
       reader.readAsDataURL(file);
