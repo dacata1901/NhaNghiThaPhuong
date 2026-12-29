@@ -1,0 +1,33 @@
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    # Run every 3 days at 03:00 UTC (10:00 AM Vietnam time)
+    - cron: '0 3 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase database
+        env:
+          SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL || 'https://xtcxafjfldtxzydqesfc.supabase.co' }}
+          SUPABASE_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY || 'sb_publishable_MH-8a2gBNcs3KCQdJAwsUA_xPBObXYz' }}
+        run: |
+          STATUS=$(curl -s -o /tmp/sb_resp.txt -w "%{http_code}" \
+            "${SUPABASE_URL}/rest/v1/site_settings?select=id&limit=1" \
+            -H "apikey: ${SUPABASE_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_KEY}")
+          echo "Supabase HTTP status: ${STATUS}"
+          cat /tmp/sb_resp.txt
+          echo ""
+          if [ "${STATUS}" -lt 200 ] || [ "${STATUS}" -ge 300 ]; then
+            echo "Warning: Supabase ping returned non-2xx status ${STATUS}"
+            exit 1
+          fi
+
+      - name: Ping production website
+        run: |
+          SITE_STATUS=$(curl -s -o /dev/null -w "%{http_code}" "https://www.nhanghithaphuong.com/")
+          echo "Website HTTP status: ${SITE_STATUS}"
